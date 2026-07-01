@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Latinoamérica Cuenta: Comunidad literaria para leer clásicos y publicar relatos emergentes. Un refugio digital para la literatura en LATAM.">
+    <title>Latinoamérica Cuenta | Comunidad Literaria</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Georgia&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #fdfbf7;       
+            --text-color: #2b2523;     
+            --primary-color: #8c2d19;  
+            --secondary-color: #1b362f;
+            --light-card: #ffffff;     
+            --border-color: #eaddcd;   
+            --accent-glow: #f5eedf;    
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            /* Mejora UX: Desplazamiento suave al hacer clic en los enlaces del menú */
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            font-size: 18px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale; /* Mejora visual en macOS */
+        }
+
+        /* Mejora Accesibilidad: Estilos claros para navegación con teclado */
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid var(--primary-color);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+        }
+
+        p {
+            margin-bottom: 1.6rem;
+            text-align: justify;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            border-bottom: 1px dotted var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--secondary-color);
+            border-bottom-style: solid;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 1.5rem 0;
+            border-bottom: 4px solid var(--secondary-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        header .nav-container {
+            max-width: 850px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1.5rem;
+            flex-wrap: wrap; /* Evita desbordamientos en pantallas medianas */
+            gap: 1rem;
+        }
+
+        header h1 {
+            font-size: 1.6rem;
+            margin-bottom: 0;
+            letter-spacing: 0.5px;
+        }
+
+        nav {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-bottom: none; /* Limpieza del borde punteado general en el nav */
+        }
+
+        nav a:hover {
+            color: #ffdcd4;
+            border-bottom: none;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 5rem 1.5rem;
+            background: linear-gradient(180deg, var(--accent-glow) 0%, var(--bg-color) 100%);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero h2 {
+            font-size: 2.6rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 720px;
+            margin: 0 auto 2.5rem;
+            color: #54433f;
+            text-align: center; /* Mejor centrado para el texto del hero */
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2rem;
+            font-size: 0.95rem;
+            font-weight: bold;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            transition: transform 0.2s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-bottom: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: #6d2010;
+            color: #ffffff;
+        }
+
+        .btn-facebook {
+            background-color: #1877f2;
+            color: #ffffff;
+        }
+
+        .btn-facebook:hover {
+            background-color: #135cb8;
+            color: #ffffff;
+        }
+
+        .btn-whatsapp {
+            background-color: #25d366;
+            color: #ffffff;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1eb855;
+            color: #ffffff;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            border-left: 5px solid var(--primary-color);
+            padding-left: 18px;
+            margin-top: 3rem;
+            margin-bottom: 2rem;
+            letter-spacing: -0.5px;
+            /* Compensación para el ancla debido al header fijo */
+            scroll-margin-top: 100px; 
+        }
+
+        .story-card {
+            background-color: var(--light-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 15px rgba(43,37,35,0.02);
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .story-card:hover {
+            box-shadow: 0 6px 20px rgba(43,37,35,0.06);
+        }
+
+        .story-card h3 {
+            color: var(--secondary-color);
+        }
+
+        .story-meta {
+            font-size: 0.85rem;
+            color: #705e58;
+            margin-bottom: 1.8rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .story-meta strong {
+            color: var(--primary-color);
+        }
+
+        .story-content {
+            font-size: 1.1rem;
+        }
+
+        .story-content p {
+            text-indent: 2rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .story-content p:first-of-type {
+            text-indent: 0;
+        }
+
+        .info-block {
+            background-color: var(--accent-glow);
+            border: 1px solid var(--border-color);
+            padding: 2.5rem;
+            border-radius: 8px;
+            margin-top: 4rem;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.01);
+        }
+
+        .info-block h3 {
+            color: var(--secondary-color);
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .info-block ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-block li {
+            margin-bottom: 0.6rem;
+        }
+
+        .contact-badge-container {
+            background-color: var(--light-card);
+            border-left: 4px solid var(--secondary-color);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border-radius: 0 6px 6px 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .contact-item {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap; /* Mejora para pantallas muy pequeñas */
+        }
+
+        .contact-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-label {
+            font-weight: bold;
+            color: var(--secondary-color);
+            min-width: 80px;
+        }
+
+        footer {
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            padding: 4rem 1.5rem 2rem;
+            margin-top: 5rem;
+            font-size: 0.9rem;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        footer .footer-content {
+            max-width: 850px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2.5rem;
+        }
+
+        footer .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        footer h4 {
+            color: #ffffff;
+            border-bottom: 1px solid #2d5449;
+            padding-bottom: 0.6rem;
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        footer p {
+            color: #cbdcd6;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255,255,255,0.4);
+        }
+
+        footer a:hover {
+            color: #ffdfd9;
+            border-bottom-color: #ffdfd9;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #2d5449;
+            color: #92aba2;
+            font-size: 0.85rem;
+            width: 100%;
+        }
+
+        @media (max-width: 650px) {
+            header .nav-container {
+                flex-direction: column;
+                gap: 1.2rem;
+                text-align: center;
+            }
+            nav {
+                justify-content: center;
+            }
+            body {
+                font-size: 17px;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .story-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <h1>Latinoamérica Cuenta</h1>
+            <nav aria-label="Navegación principal">
+                <a href="#inicio">Inicio</a>
+                <a href="#clasicos">Clásicos</a>
+                <a href="#publicar">Publicar</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="inicio">
+        <h2>Un refugio digital para la literatura de nuestra región</h2>
+        <p>Reunimos relatos clásicos inmortales y abrimos las puertas a las plumas emergentes de nuestra comunidad. Un espacio creado por y para los amantes de la lectura y la escritura en LATAM.</p>
+        <div class="btn-group">
+            <a href="https://www.facebook.com/share/1HkaU3Tt7a/" target="_blank" rel="noopener noreferrer" class="btn btn-facebook">Página de Facebook</a>
+            <a href="https://chat.whatsapp.com/Ev2oMlStERM1Nu3DDESRMU?s=cl&p=a&ilr=2" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Grupo de WhatsApp</a>
+            <a href="#publicar" class="btn btn-primary">Envía tu obra</a>
+        </div>
+    </section>
+
+    <main class="container">
+
+        <h2 class="section-title" id="clasicos">Clásicos Latinoamericanos</h2>
+        <p style="text-align: left; color: #705e58; font-style: italic; margin-bottom: 2.5rem;">Explora las obras maestras de dominio público que dieron forma a la identidad literaria de nuestro continente.</p>
+
+        <article class="story-card">
+            <h3>El Almohadón de Plumas (Fragmento)</h3>
+            <div class="story-meta">
+                Autor: <strong>Horacio Quiroga</strong> &nbsp;|&nbsp; País: <strong>Uruguay</strong> &nbsp;|&nbsp; Género: <strong>Misterio / Drama</strong>
+            </div>
+            <div class="story-content">
+                <p>Su luna de miel fue un largo escalofrío. Rubia, angelical y tímida, el carácter duro de su marido heló sus soñadas niñerías de novia. Ella lo quería mucho, sin embargo, a veces con un ligero estremecimiento cuando volviendo de noche juntos por la calle, echaba una furtiva mirada a la alta estatura de Jordán, mudo desde hacía una hora.</p>
+                <p>Él, por su parte, la amaba profundamente, sin darlo a conocer. Durante tres meses —se habían casado en abril— vivieron una dicha especial. Sin duda hubiera deseado menos severidad en ese rígido cielo de amor, más expansiva e incauta ternura; pero la impasible casa de su marido la refrenaba siempre...</p>
+                <p>Alicia empezó a adelgazar. Tuvo un ligero ataque de influenza que se arrastró insidiosamente días y días; Alicia no se reponía nunca. Al fin una tarde pudo salir al jardín apoyada en el brazo de él. Miraba indiferente a uno y otro lado. De pronto Jordán, con honda ternura, le pasó la mano por la cabeza, y Alicia rompió en seguida en sollozos, echándole los brazos al cuello.</p>
+            </div>
+        </article>
+
+        <article class="story-card">
+            <h3>El Dinosaurio</h3>
+            <div class="story-meta">
+                Autor: <strong>Augusto Monterroso</strong> &nbsp;|&nbsp; País: <strong>Guatemala</strong> &nbsp;|&nbsp; Género: <strong>Microrrelato</strong>
+            </div>
+            <div class="story-content">
+                <p style="font-style: italic; text-align: center; font-size: 1.25rem; margin: 1.5rem 0; color: var(--secondary-color); text-indent: 0;">
+                    "Cuando despertó, el dinosaurio todavía estaba allí."
+                </p>
+            </div>
+        </article>
+
+        <h2 class="section-title" id="publicar">Bases de Publicación</h2>
+        
+        <aside class="info-block">
+            <h3>¿Quieres ver tu cuento publicado aquí?</h3>
+            <p style="text-align: left; margin-bottom: 1.2rem;">Nuestra comunidad crece día con día en Facebook y WhatsApp. Si escribes narrativa breve (terror, fantasía, realismo mágico, poesía o drama) y deseas compartir tu obra con miles de lectores, puedes enviárnosla directamente a nuestras cuentas oficiales de recepción.</p>
+            
+            <h4 style="color: var(--text-color); font-size: 1.1rem; margin-bottom: 0.5rem;">Lineamientos técnicos:</h4>
+            <ul>
+                <li><strong>Extensión:</strong> Relatos cortos y poemas de máximo 2,500 palabras.</li>
+                <li><strong>Créditos:</strong> Siempre se respetará tu autoría, añadiendo tus redes sociales y país de origen.</li>
+                <li><strong>Formato:</strong> Envía el texto limpio, ya sea en un archivo adjunto o escrito directamente en el mensaje.</li>
+            </ul>
+
+            <h4 style="color: var(--text-color); font-size: 1.1rem; margin-bottom: 0.8rem;">Cuentas Oficiales de Recepción:</h4>
+            <p style="text-align: left; margin-bottom: 1rem;">Háznoslo llegar por cualquiera de los siguientes medios institucionales para que nuestro equipo lo revise y lo monte en la página web:</p>
+            
+            <div class="contact-badge-container" id="contacto">
+                <div class="contact-item">
+                    <span class="contact-label">Cuenta:</span>
+                    <a href="mailto:historiaslatino@gmail.com">historiaslatino@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label">Número:</span>
+                    <a href="https://wa.me/522292911166" target="_blank" rel="noopener noreferrer">229 291 1166</a> (WhatsApp Oficial)
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Sobre el Proyecto</h4>
+                <p>Latinoamérica Cuenta es una plataforma cultural independiente y sin fines de lucro. Buscamos rescatar las grandes joyas de nuestra literatura y dar un megáfono a las nuevas promesas hispanohablantes.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Canales Oficiales</h4>
+                <p>Participa en los debates, dinámicas y lecturas conjuntas:</p>
+                <p style="margin-top: 0.6rem;">➔ <a href="https://www.facebook.com/share/1HkaU3Tt7a/" target="_blank" rel="noopener noreferrer">Comunidad de Facebook</a></p>
+                <p>➔ <a href="https://chat.whatsapp.com/Ev2oMlStERM1Nu3DDESRMU?s=cl&p=a&ilr=2" target="_blank" rel="noopener noreferrer">Grupo de WhatsApp</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>Propiedad Intelectual</h4>
+                <p>Los derechos morales y patrimoniales de las obras contemporáneas pertenecen en su totalidad a sus autores. Los textos de autores clásicos se publican bajo el marco legal de Dominio Público.</p>
+                <p style="margin-top: 0.6rem; font-size: 0.8rem; color: #a3b8b1;">Contacto legal: <a href="mailto:historiaslatino@gmail.com" style="border:none;">historiaslatino@gmail.com</a></p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Latinoamérica Cuenta. Todo el contenido es propiedad de sus respectivos autores. Hecho en LATAM.
+        </div>
+    </footer>
+
+</body>
+</html>
